@@ -154,13 +154,16 @@ def main():
     parser = argparse.ArgumentParser(description="BloodHound CE helper (API only)")
     parser.add_argument("-u", "--username", required=True)
     parser.add_argument("-p", "--password", required=True)
+    parser.add_argument("--url", default="http://127.0.0.1:8080", help="BloodHound CE base URL (default: http://127.0.0.1:8080)")
     parser.add_argument("--ingest", help="File to ingest (zip/json)")
     parser.add_argument("--clear", action="store_true", help="Clear the database")
     parser.add_argument("--upload-queries", help="Upload queries JSON file")
     parser.add_argument("--delete-queries", help="Delete queries defined in the given JSON file")
 
     args = parser.parse_args()
-    helper = BHCEHelper(args.username, args.password)
+
+    # Pass the user-selected URL (or default)
+    helper = BHCEHelper(args.username, args.password, base_url=args.url)
 
     if args.ingest:
         helper.ingest_file(args.ingest)
@@ -170,7 +173,6 @@ def main():
         helper.upload_queries(args.upload_queries)
     if args.delete_queries:
         helper.delete_queries(args.delete_queries)
-
 
 if __name__ == "__main__":
     main()
